@@ -138,8 +138,8 @@ u16 rfu_initializeAPI(u32 *APIBuffer, u16 buffByteSize, IntrFunc *sioIntrTable_p
     u16 *dst;
     u16 size;
 
-    // Running the SIO interrupt from RAM requires the API buffer to be in IWRAM.
-    if ((((uintptr_t)APIBuffer & 0xF000000) == EWRAM_START && copyInterruptToRam) || ((uintptr_t)APIBuffer & 3))
+    // is not 4-byte aligned? (EWRAM check removed: HQ mixer moves the API buffer to EWRAM)
+    if ((uintptr_t)APIBuffer & 3)
         return ERR_RFU_API_BUFF_ADR;
     if (copyInterruptToRam)
     {
