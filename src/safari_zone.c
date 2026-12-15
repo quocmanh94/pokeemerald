@@ -58,7 +58,7 @@ void EnterSafariMode(void)
     SetSafariZoneFlag();
     ClearAllPokeblockFeeders();
     gNumSafariBalls = 30;
-    sSafariZoneStepCounter = 500;
+    sSafariZoneStepCounter = SAFARI_ZONE_MAX_STEPS;
     sSafariZoneCaughtMons = 0;
     sSafariZonePkblkUses = 0;
 }
@@ -70,6 +70,11 @@ void ExitSafariMode(void)
     ClearAllPokeblockFeeders();
     gNumSafariBalls = 0;
     sSafariZoneStepCounter = 0;
+}
+
+u16 GetSafariZoneStepsLeft(void)
+{
+    return sSafariZoneStepCounter;
 }
 
 bool8 SafariZoneTakeStep(void)

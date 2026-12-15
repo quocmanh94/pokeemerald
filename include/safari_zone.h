@@ -1,7 +1,11 @@
 #ifndef GUARD_SAFARI_ZONE_H
 #define GUARD_SAFARI_ZONE_H
 
+#define SAFARI_ZONE_MAX_STEPS 500
+
 extern u8 gNumSafariBalls;
+
+u16 GetSafariZoneStepsLeft(void);
 
 bool32 GetSafariZoneFlag(void);
 void SetSafariZoneFlag(void);
